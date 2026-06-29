@@ -1,0 +1,21 @@
+<launch>
+    <node name="path_navigation_node" pkg="semantic_info_gathering" type="set_path_node.py" output="screen">
+        <remap from="planner/position_cmd" to="power_diagram_node/position_cmd"/>
+    </node>
+
+    <node name="power_diagram_node" pkg="car_control" type="power_diagram_node" output="screen" args="">
+        <remap from="~pose" to="/pose2D"/>
+        <remap from="~commands" to="/cmd_vel"/>
+        <rosparam file="$(find car_control)/config/power_diagram_gains.yaml"/>
+    </node>
+
+    <node name="cmd_vel_to_ackermann_drive" pkg="car_control" type="cmd_vel_to_ackermann_drive.py" output="screen" args="">
+	<param name="frame_id" value="/map"/>
+        <param name="twist_topic" value="/cmd_vel"/>
+	<param name="ackermann_topic" value="/vesc/ackermann_cmd_mux/input/teleop"/>
+    </node>
+
+	<rosparam file="$(find semantic_info_gathering)/params/exploration_params.yaml" command="load"/>
+	<rosparam file="$(find semantic_octomap)/params/octomap_generator.yaml" command="load"/>
+
+</launch>

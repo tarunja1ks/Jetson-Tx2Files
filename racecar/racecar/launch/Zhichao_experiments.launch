@@ -1,0 +1,19 @@
+<launch>
+
+
+  <arg name="racecar_version" default="racecar-v2" />
+
+
+  <include file="$(find racecar)/launch/teleop.launch">
+    <arg name="racecar_version" value="$(arg racecar_version)" />
+  </include>
+
+  <node pkg="laser_scan_matcher" type="laser_scan_matcher_node"
+    name="laser_scan_matcher_node" output="screen">
+    <param name="max_iterations"     value="10"/>
+    <param name="fixed_frame"        value="odom"/>
+    <param name="use_imu"            value="false"/>
+    <param name="use_odom"           value="false"/>
+  </node>
+
+</launch>

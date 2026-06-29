@@ -1,0 +1,19 @@
+<launch>
+
+  <arg name="racecar_version" default="racecar-v2" />
+
+ <!-- <include file="$(find racecar)/launch/teleop.launch">
+    <arg name="racecar_version" value="$(arg racecar_version)" />
+  </include>-->
+
+  <include file="$(find realsense2_camera)/launch/rs_camera.launch">
+    <arg name="enable_depth"        value="false" />
+    <arg name="enable_infra1"       value="true" />
+    <arg name="enable_infra2"       value="true" />
+    <arg name="enable_accel"        value="true"/>
+    <arg name="enable_gyro"         value="true"/>
+    <arg name="enable_sync"         value="true"/>
+    <arg name="unite_imu_method"    value="copy"/>
+  </include>
+
+</launch>
